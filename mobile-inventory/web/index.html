@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#143b39">
+  <title>设备盘点</title>
+  <link rel="stylesheet" href="./cabinet-view.css">
+  <link rel="stylesheet" href="./app.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="appbar"><div class="bar-inner"><div class="brand"><span class="brand-mark" aria-hidden="true">维</span>现场维保</div>
+    <button id="exportData" type="button" class="export" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>导出文件</button></div></header>
+  <main>
+    <p id="notice" role="status" hidden></p>
+    <div id="boot" role="status">正在读取本机台账…</div>
+    <section class="screen" data-screen="list" hidden>
+      <div class="heading"><h1>设备盘点</h1><button id="addDevice" type="button" class="primary"><b aria-hidden="true">＋</b> 登记设备</button></div>
+      <section class="summary" aria-label="全部设备与点位统计">
+        <div class="device-totals"><div><span>登记设备</span><p><b data-stat="devices">0</b> 台</p></div><div><span>有故障设备</span><p><b data-stat="withFault">0</b> 台</p></div></div>
+        <div class="point-stats"><span>点位合计 <b data-stat="total">0</b></span><span><i class="dot normal"></i>正常 <b data-stat="normal">0</b></span><span><i class="dot fault"></i>故障 <b data-stat="fault">0</b></span><span><i class="dot"></i>未核查 <b data-stat="uninspected">0</b></span></div>
+      </section>
+      <section class="ledger" aria-labelledby="listTitle">
+        <header class="ledger-head"><h2 id="listTitle">设备清单</h2><span id="listCount"></span></header>
+        <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.4"/><path d="m15.5 15.5 5 5"/></svg><input type="search" id="search" placeholder="搜索名称、编号或位置" aria-label="搜索设备名称、编号或位置"></label>
+        <div class="filters" id="filters" role="group" aria-label="筛选设备">
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="fault" aria-pressed="false">有故障</button>
+          <button type="button" data-filter="uninspected" aria-pressed="false">有未核查点</button>
+          <button type="button" data-filter="empty" aria-pressed="false">尚无点位</button>
+        </div>
+        <div id="list"></div>
+      </section>
+      <details class="reference"><summary>教学示例 水阀接线参考</summary>
+        <p>虚构端子和线号，仅演示如何查看回路。</p><div id="referenceCircuits"></div>
+      </details>
+    </section>
+    <section class="screen" data-screen="device" hidden>
+      <button type="button" class="back" id="backDevices">‹ 设备清单</button>
+      <div class="heading"><h1 id="deviceName"></h1><button type="button" id="editDevice" class="secondary">编辑设备</button></div>
+      <p id="deviceMeta" class="device-meta"></p>
+      <p id="deviceTally" class="detail-tally"></p>
+      <nav class="tabs" aria-label="设备视图">
+        <button type="button" id="diagramTab" data-tab="drawing" aria-pressed="true">巡检图</button>
+        <button type="button" id="pointsTab" data-tab="points" aria-pressed="false">点位清单</button>
+        <button type="button" id="cabinetTab" data-tab="cabinet" aria-pressed="false">控制柜</button>
+      </nav>
+      <section id="drawingView" data-panel="drawing" class="detail-card">
+        <header class="card-title"><h2>机组结构图</h2><div class="zoom-tools" aria-label="图纸缩放">
+          <button type="button" id="zoomOut" aria-label="缩小图纸">−</button><button type="button" id="zoomReset" aria-label="适应宽度">100%</button><button type="button" id="zoomIn" aria-label="放大图纸">＋</button>
+        </div></header>
+        <div id="drawingViewport" tabindex="0" aria-label="图纸区域，放大后可滑动"><div id="unitDiagram"></div></div>
+        <div id="waterTouchPoints" class="water-touch" hidden></div>
+        <p class="caption">点选部件或仪表即可填写检查状态。图上位置以现场为准。</p>
+      </section>
+      <section id="pointsView" data-panel="points" class="detail-card" hidden>
+        <header class="card-title"><h2>巡检点位</h2><button id="addCustomPoint" type="button" class="secondary">＋ 添加点位</button></header>
+        <p class="caption" id="addPointHint" hidden>请先在“编辑设备”中确认机组类型，再补录点位。</p>
+        <div id="zoneSelection" hidden><strong id="zoneGroupLabel" tabindex="-1"></strong><button type="button" id="clearZoneFilter">全部点位</button></div>
+        <div id="pointList"></div>
+      </section>
+      <section id="cabinetView" data-panel="cabinet" class="detail-card" hidden><header class="card-title"><h2>柜体布置</h2></header><div id="mobileCabinet"></div>
+      </section>
+    </section>
+  </main>
+  <dialog id="deviceDialog" aria-labelledby="deviceFormTitle"><form id="deviceForm">
+    <header class="form-head"><h2 id="deviceFormTitle">登记设备</h2><button type="button" data-close-dialog aria-label="关闭设备表单">×</button></header>
+    <label class="field">设备名称<input name="name" required autofocus autocomplete="off"></label>
+    <div class="form-grid"><label class="field">设备编号 <small>选填</small><input name="code" autocomplete="off"></label><label class="field">安装位置 <small>选填</small><input name="location" autocomplete="off"></label></div>
+    <label class="field">设备状态<select name="status"><option value="在用">在用</option><option value="停用">停用</option><option value="维修中">维修中</option></select></label>
+    <fieldset><legend>机组与风路</legend>
+      <div class="form-grid"><label class="field">机组类型<select name="type"><option value="">待核对</option><option value="water">水机组</option><option value="dx">氟冷机组</option></select></label>
+      <label class="field">进风接管<select name="connection"><option value="unknown">待核对</option><option value="outdoor">仅接新风管</option><option value="return">仅接回风管</option><option value="mixed">新风管＋回风管</option></select></label></div>
+      <label class="field">现场风系统名称 <small>选填</small><input name="airLabel" autocomplete="off" placeholder="例如：循环机组"></label>
+    </fieldset>
+    <fieldset><legend>控制柜</legend><div class="form-grid">
+      <label class="field">控制器<select name="controller"><option value="unknown">待核对</option><option value="ddc">DDC</option><option value="plc">PLC</option></select></label>
+      <label class="field">柜体布置<select name="layout"><option value="unknown">待核对</option><option value="separate">动力柜与控制柜分开</option><option value="combined">动力与控制合柜</option></select></label>
+    </div></fieldset>
+    <p data-draft-message role="status"></p><p class="form-error" id="deviceError" role="alert"></p>
+    <div class="form-actions"><button class="secondary" type="button" data-close-dialog>取消</button><button class="primary" type="submit" id="saveDevice">保存设备</button></div>
+  </form></dialog>
+  <dialog id="customPointDialog" aria-labelledby="customPointTitle"><form id="customPointForm">
+    <header class="form-head"><div><small id="customOwner"></small><h2 id="customPointTitle">添加点位</h2></div><button type="button" data-close-dialog aria-label="关闭自定义点位表单">×</button></header>
+    <label class="field">点位名称<input name="name" required autofocus autocomplete="off"></label>
+    <div class="form-grid">
+      <label class="field">安装位置<select name="zone"></select></label>
+      <label class="field">点位类型<select name="kind"><option value="pressure">压力表</option><option value="temperature">温度表</option><option value="component">设备部件</option><option value="other">其他仪表</option></select></label>
+    </div>
+    <fieldset><legend>检查状态</legend><div class="radios">
+      <label><input type="radio" name="status" value="uninspected" checked required>未核查</label><label><input type="radio" name="status" value="normal">正常</label><label><input type="radio" name="status" value="fault">故障</label>
+    </div></fieldset>
+    <label class="field">现场备注<textarea name="note" rows="3"></textarea></label>
+    <p data-draft-message role="status"></p><p class="form-error" id="customPointError" role="alert"></p>
+    <div class="form-actions"><button class="secondary" type="button" data-close-dialog>取消</button><button class="primary" type="submit" id="saveCustomPoint">保存点位</button></div>
+  </form></dialog>
+  <dialog id="pointDialog" aria-labelledby="pointFormTitle"><form id="pointForm">
+    <header class="form-head"><div><small id="pointOwner"></small><h2 id="pointFormTitle">点位标注</h2></div><button type="button" data-close-dialog aria-label="关闭点位标注">×</button></header>
+    <label class="field" id="valveSide" hidden>调节阀安装管路<select name="zone"><option value="water-supply">冷冻水供水</option><option value="water-return">冷冻水回水</option></select></label>
+    <fieldset><legend>检查状态</legend><div class="radios">
+      <label><input type="radio" name="status" value="uninspected" required>未核查</label><label><input type="radio" name="status" value="normal">正常</label><label><input type="radio" name="status" value="fault">故障</label>
+    </div></fieldset>
+    <label class="field">现场备注<textarea name="note" rows="3" placeholder="记录现象、位置或处理情况"></textarea></label>
+    <details id="actuatorReference" class="reference actuator-reference" hidden>
+      <summary>教学示例回路</summary>
+      <p>虚构示例。实际端子以当前设备图纸为准。</p>
+      <div id="actuatorCircuits"></div>
+      <p id="actuatorCommon"></p>
+    </details>
+    <p data-draft-message role="status"></p><p class="form-error" id="pointError" role="alert"></p>
+    <div class="form-actions"><button class="secondary" type="button" data-close-dialog>取消</button><button class="primary" type="submit" id="savePoint">保存标注</button></div>
+  </form></dialog>
+  <dialog id="referenceViewer" aria-labelledby="referenceTitle">
+    <header class="reader-head"><button type="button" class="secondary" id="returnToPoint" autofocus>‹ 返回点位标注</button><h2 id="referenceTitle">教学示例 接线图</h2></header>
+    <div id="referenceFrame"></div>
+  </dialog>
+  <dialog id="draftDialog" aria-labelledby="draftTitle" aria-describedby="draftPrompt">
+    <h2 id="draftTitle">放弃这次编辑？</h2><p id="draftPrompt"></p><dl id="draftPreview" hidden></dl>
+    <div class="form-actions"><button type="button" id="keepEditing" class="primary" autofocus>继续编辑</button><button type="button" id="discardDraft" class="secondary">放弃草稿</button></div>
+  </dialog>
+</body>
+</html>

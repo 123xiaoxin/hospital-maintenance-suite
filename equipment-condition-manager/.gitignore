@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+data/
+.test-temp/
+.deps/
+.test-deps/
+.venv/
+node_modules/
+artifacts/
+*.log

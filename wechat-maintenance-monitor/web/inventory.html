@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16393b">
+  <title>设备盘点 · 维保工作台</title>
+  <link rel="stylesheet" href="./inventory.css">
+  <script type="module" src="./inventory.js"></script>
+</head>
+<body>
+  <header class="mast"><div class="mast-inner">
+    <a class="brand" href="/"><span aria-hidden="true">维</span>维保工作台</a>
+  </div></header>
+  <main data-inventory-page data-inventory-http>
+    <header class="page-heading">
+      <h1>设备盘点</h1>
+      <button type="button" class="primary" id="openImport" disabled>导入手机盘点文件</button>
+    </header>
+    <section class="overview" aria-label="全部设备盘点统计">
+      <article class="metric-card">
+        <h2>设备统计</h2>
+        <dl class="metrics device-metrics">
+          <div><dt>登记设备</dt><dd><b data-total="devices">—</b><small>台</small></dd></div>
+          <div><dt>有故障设备</dt><dd><b data-total="withFault">—</b><small>台</small></dd></div>
+        </dl>
+      </article>
+      <article class="metric-card">
+        <h2>巡检点位</h2>
+        <dl class="metrics point-metrics">
+          <div><dt>全部点位</dt><dd><b data-total="total">—</b><small>个</small></dd></div>
+          <div><dt>正常</dt><dd><b data-total="normal">—</b><small>个</small></dd></div>
+          <div><dt>故障</dt><dd><b data-total="fault">—</b><small>个</small></dd></div>
+          <div><dt>未核查</dt><dd><b data-total="uninspected">—</b><small>个</small></dd></div>
+        </dl>
+      </article>
+    </section>
+    <p id="inventoryNotice" role="status" hidden></p>
+    <section id="importResult" class="metric-card" aria-live="polite" hidden></section>
+    <p id="reviewNotice" role="status" hidden></p>
+    <section id="reviewPanel" class="metric-card" aria-labelledby="reviewsHeading" hidden>
+      <h2 id="reviewsHeading">待核对 <small id="reviewCount"></small></h2>
+      <div id="reviewList"></div>
+    </section>
+    <section class="ledger" aria-labelledby="ledgerHeading">
+      <header class="ledger-head">
+        <h2 id="ledgerHeading">设备清单 <small id="inventoryCount"></small></h2>
+        <button type="button" class="secondary" id="inventoryRefresh">刷新</button>
+      </header>
+      <div class="tools">
+        <label class="search">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <input type="search" id="inventorySearch" placeholder="搜索编号、名称或位置" aria-label="搜索设备编号、名称或位置">
+        </label>
+        <div id="inventoryFilters" class="filters" role="group" aria-label="筛选设备">
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="fault" aria-pressed="false">有故障</button>
+          <button type="button" data-filter="uninspected" aria-pressed="false">有未核查点</button>
+          <button type="button" data-filter="empty" aria-pressed="false">尚无点位</button>
+        </div>
+      </div>
+      <div id="inventoryDevices" aria-busy="true"><p class="empty">正在读取设备清单…</p></div>
+    </section>
+    <dialog id="importDialog" aria-labelledby="importHeading">
+      <form id="importForm">
+        <header class="dialog-head"><h2 id="importHeading">合并手机盘点记录</h2></header>
+        <label class="field">选择 App 导出的 JSON 文件<input required type="file" id="inventoryFile" accept=".json,application/json"></label>
+        <p id="importPreview" role="status">首次合并按设备编号匹配，以后按手机记录识别。同一文件可重复导入。</p>
+        <p id="importError" role="alert"></p>
+        <div class="dialog-actions"><button type="button" class="secondary" id="cancelImport">取消</button><button type="submit" class="primary" id="confirmImport" disabled>合并到电脑台账</button></div>
+      </form>
+    </dialog>
+    <noscript>请启用 JavaScript 以查看设备清单及巡检统计。</noscript>
+  </main>
+</body>
+</html>

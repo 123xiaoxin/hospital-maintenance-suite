@@ -1,0 +1,14 @@
+# Exact project-local versions actually exercised on Windows/Python 3.12.10.
+asyncua==2.0.1
+aiosqlite==0.22.1
+anyio==4.13.0
+cryptography==48.0.0
+pyopenssl==26.4.0
+python-dateutil==2.9.0.post0
+pytz==2026.2
+sortedcontainers==2.4.0
+typing-extensions==4.15.0
+cffi==2.0.0
+pycparser==3.0
+idna==3.18
+six==1.17.0

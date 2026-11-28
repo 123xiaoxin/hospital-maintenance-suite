@@ -1,0 +1,16 @@
+__pycache__/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.csv
+*.tmp
+server.log
+artifacts/
+openclaw-answer*.json
+
+backups/
+
+config.json
+integrations.json
+ecm-integration.json
+*.log

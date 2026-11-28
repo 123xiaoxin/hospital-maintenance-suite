@@ -1,0 +1,8 @@
+{
+  "host": "127.0.0.1",
+  "port": 8767,
+  "auto_start_collector": false,
+  "retention_days": null,
+  "max_readings": 100000,
+  "archive_before_delete": true
+}

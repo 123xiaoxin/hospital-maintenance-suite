@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>维保工作台 · 微信与工作日志</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/integration.css">
+  <link rel="stylesheet" href="/unified.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">维</div><h1>维保工作台</h1></div>
+    <nav class="nav" aria-label="工作台导航">
+      <button class="nav-btn" data-view="today">今日</button>
+      <button class="nav-btn" data-view="inbox">微信收件箱 <span class="badge" id="inboxBadge">0</span></button>
+      <button class="nav-btn" data-view="monitor">微信监控</button>
+      <button class="nav-btn" data-view="field">设备与现场</button>
+      <button class="nav-btn" data-view="unit-map">机组巡检图</button>
+      <a class="inventory-entry" href="/inventory.html">设备盘点 · 手机导入</a>
+      <button class="nav-btn" data-view="capture">记一笔</button>
+      <button class="nav-btn" data-view="ledger">台账</button>
+      <button class="nav-btn" data-view="logs">工作日志</button>
+      <button class="nav-btn" data-view="report">汇报与备份</button>
+    </nav>
+    
+  </aside>
+  <main class="main" id="main"><div class="empty">正在读取本地记录…</div></main><footer class="workspace-footer"><span>本机保存 · 确认后入账</span><span id="connection">正在连接…</span><button class="foot-button" data-action="refresh">刷新数据</button></footer>
+</div>
+<div class="modal-backdrop" id="modalBackdrop">
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head"><h3 id="modalTitle"></h3><button class="close-x" data-action="close-modal" aria-label="关闭">×</button></div>
+    <form id="recordForm"><div class="modal-body" id="modalBody"></div><div class="modal-foot"><span id="formError" role="alert"></span><button type="button" class="btn btn-ghost" data-action="close-modal">取消</button><button type="submit" class="btn btn-primary" id="saveButton">确认保存</button></div></form>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<script src="/unified.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

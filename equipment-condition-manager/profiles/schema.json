@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ecm.local/schemas/device-profile-v1.json",
+  "title": "ECM shareable read-only device profile v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile_id", "schema_version", "version", "vendor", "model", "firmware_range", "driver_id", "verification_status", "verified_at", "evidence", "points"],
+  "properties": {
+    "profile_id": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,128}$"},
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,128}$"},
+    "schema_version": {"enum": [1, "1.0"]},
+    "version": {"type": "integer", "minimum": 1},
+    "vendor": {"type": "string", "minLength": 1, "maxLength": 200},
+    "model": {"type": "string", "minLength": 1, "maxLength": 200},
+    "firmware_range": {"type": "string", "minLength": 1, "maxLength": 200},
+    "driver_id": {"enum": ["modbus_tcp", "modbus_rtu", "bacnet_ip"]},
+    "verification_status": {"enum": ["draft", "tested", "verified"]},
+    "verified_at": {"type": ["string", "null"], "format": "date-time"},
+    "evidence": {
+      "type": "array", "maxItems": 100,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["kind", "reference"],
+        "properties": {
+          "kind": {"enum": ["simulation", "laboratory", "official_point_table", "authorized_field_test", "manual_comparison", "photo"]},
+          "reference": {"type": "string", "minLength": 1, "maxLength": 2000}
+        }
+      }
+    },
+    "points": {
+      "type": "array", "minItems": 1, "maxItems": 10000,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "name", "unit", "mapping_version", "mapping"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,128}$"},
+          "name": {"type": "string", "minLength": 1, "maxLength": 200},
+          "quantity": {"type": "string", "maxLength": 100},
+          "unit": {"type": "string", "minLength": 1, "maxLength": 40},
+          "mapping_version": {"type": "integer", "minimum": 1},
+          "mapping": {"oneOf": [{"$ref": "#/$defs/modbusMapping"}, {"$ref": "#/$defs/bacnetMapping"}]}
+        }
+      }
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"verification_status": {"enum": ["tested", "verified"]}}},
+     "then": {"properties": {"verified_at": {"type": "string", "format": "date-time"}, "evidence": {"minItems": 1}}}},
+    {"if": {"properties": {"verification_status": {"const": "verified"}}},
+     "then": {"properties": {"evidence": {"allOf": [
+       {"contains": {"properties": {"kind": {"const": "official_point_table"}}}},
+       {"contains": {"properties": {"kind": {"const": "authorized_field_test"}}}},
+       {"contains": {"properties": {"kind": {"const": "manual_comparison"}}}}
+     ]}}}}
+  ],
+  "$defs": {
+    "modbusMapping": {
+      "type": "object", "additionalProperties": false,
+      "required": ["function_code", "address", "address_base", "data_type"],
+      "properties": {
+        "function_code": {"enum": [1, 2, 3, 4]},
+        "address": {"type": "integer", "minimum": 0, "maximum": 999999},
+        "address_base": {"type": "integer", "minimum": 0, "maximum": 999999},
+        "data_type": {"enum": ["bool", "uint16", "int16", "uint32", "int32", "float32"]},
+        "register_count": {"type": "integer", "minimum": 1, "maximum": 2},
+        "unit_id": {"type": "integer", "minimum": 1, "maximum": 247},
+        "profile_id": {"type": "string", "maxLength": 128},
+        "profile_version": {"type": "integer", "minimum": 1},
+        "byte_order": {"enum": ["big", "little"]},
+        "word_order": {"enum": ["big", "little"]},
+        "scale": {"type": "number"},
+        "offset": {"type": "number"}
+      }
+    },
+    "bacnetMapping": {
+      "type": "object", "additionalProperties": false,
+      "required": ["object_type", "object_instance"],
+      "properties": {
+        "object_type": {"oneOf": [
+          {"enum": ["analog-input", "analog-value", "binary-input", "binary-value", "multi-state-input", "multi-state-value"]},
+          {"type": "integer", "minimum": 128, "maximum": 1023}
+        ]},
+        "object_instance": {"type": "integer", "minimum": 0, "maximum": 4194303},
+        "profile_id": {"type": "string", "maxLength": 128},
+        "profile_version": {"type": "integer", "minimum": 1},
+        "property": {"enum": ["presentValue", "present-value"]},
+        "read_quality": {"type": "boolean"},
+        "scale": {"type": "number"},
+        "offset": {"type": "number"}
+      }
+    }
+  }
+}

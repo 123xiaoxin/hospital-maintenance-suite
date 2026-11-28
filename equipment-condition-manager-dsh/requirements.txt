@@ -1,0 +1,2 @@
+# Core, Web, CSV and Modbus TCP use the Python 3.12 standard library.
+jsonschema==4.26.0

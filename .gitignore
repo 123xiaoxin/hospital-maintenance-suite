@@ -1,0 +1,38 @@
+# 本地运行状态、数据库和临时文件
+__pycache__/
+*.py[cod]
+.venv/
+.test-temp/
+*.log
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+backups/
+
+# 开发工具、构建产物和本机签名
+.codegraph/
+.codex-attachments/
+.codex-remote-attachments/
+.deps/
+.toolchain/
+node_modules/
+.gradle/
+local.properties
+*.apk
+build/
+ecm-backups/
+*.jks
+*.keystore
+*.p12
+*.pfx
+.env
+.env.local
+
+# 现场诊断原件和抓包
+*.pcap
+*.pcapng
+*.etl
+*.dmp

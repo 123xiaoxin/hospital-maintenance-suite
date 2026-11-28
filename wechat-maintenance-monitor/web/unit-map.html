@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122f34">
+  <title>机组巡检图 · 维保工作台</title>
+  <link rel="stylesheet" href="/unit-map.css">
+  <link rel="stylesheet" href="/cabinet-view.css">
+  <script type="module" src="/unit-map.js"></script>
+</head>
+<body>
+  <header class="mast"><div class="mast-inner">
+    <a href="/" class="brand"><span class="brand-icon" aria-hidden="true">维</span>维保工作台</a>
+    <span class="mast-divider"></span><span class="mast-section">设备巡检</span>
+    <a href="/" class="back-link"><span aria-hidden="true">←</span> 返回工作台</a>
+  </div></header>
+  <main>
+    <div class="page-head">
+      <div><h1>机组巡检图</h1><p id="viewIntro">点选图上的部件或仪表，记录故障与现场备注。</p></div>
+      <button type="button" id="addPoint" class="primary" disabled><span aria-hidden="true">＋</span> 添加点位</button>
+    </div>
+    <section class="device-bar" aria-label="当前机组与标注统计">
+      <label class="device-field">数据来源<select id="mapMode"><option value="demo">示例机组</option><option value="real">现场设备</option></select></label>
+      <label class="device-field device-picker">当前机组<select id="mapDevice" disabled><option>通用示例机组</option></select></label>
+      <label id="coolingField" class="device-field">冷却方式<select id="mapType" disabled><option value="" disabled>待确认</option><option value="water">水机组</option><option value="dx">氟冷机组</option></select></label>
+      <a id="openLedger" href="/?collection=devices#ledger" hidden>设备台账 ↗</a>
+      <div class="counters">
+        <span><b id="totalCount">—</b> 总点位</span>
+        <span><i class="dot normal"></i><b id="normalCount">—</b> 正常</span>
+        <span><i class="dot fault"></i><b id="faultCount">—</b> 故障</span>
+      </div>
+    </section>
+    <nav class="view-switch" aria-label="巡检视图">
+      <button type="button" id="showUnit" aria-controls="unitPanel" aria-pressed="true">机组结构</button>
+      <button type="button" id="showCabinet" aria-controls="cabinetPanel" aria-pressed="false">配电与自控柜</button>
+      <a href="/inventory.html">手机盘点导入 ↗</a>
+    </nav>
+    <div id="mapNotice" class="notice" role="status" hidden></div>
+    <div id="unitPanel">
+    <form id="airForm" aria-label="机组风路登记">
+      <label class="device-field air-name">现场叫法<input id="airLabel" list="airNames" maxlength="80" placeholder="选择或填写现场名称" autocomplete="off" disabled></label>
+      <datalist id="airNames"><option value="新风机组"></option><option value="全新风机组"></option><option value="循环机组"></option><option value="混合风机组"></option></datalist>
+      <label class="device-field">实际接管<select id="airConnection" disabled><option value="unknown">待核对</option><option value="outdoor">仅接新风管</option><option value="return">仅接回风管</option><option value="mixed">新风管＋回风管</option></select></label>
+      <button id="saveAir" type="submit" class="secondary" disabled>保存风路</button>
+      <span id="airStatus" role="status"></span>
+    </form>
+    <div id="airConflict" class="notice" aria-label="核对风路修改" hidden></div>
+    <div class="map-layout">
+      <section id="drawingCard" class="surface" aria-label="机组结构示意图">
+        <div class="card-head"><div class="title-line"><span class="section-mark"></span><h2 id="drawingTitle">机组结构图</h2><span class="template">通用示意</span></div>
+          <div class="zoom-tools" aria-label="图纸缩放">
+            <button type="button" id="zoomOut" aria-label="缩小图纸">−</button>
+            <button type="button" id="zoomReset" aria-label="图纸适应宽度" title="适应宽度">100%</button>
+            <button type="button" id="zoomIn" aria-label="放大图纸">＋</button>
+          </div>
+        </div>
+        <div id="viewport" tabindex="0" aria-label="图纸区域，放大后可滚动查看"><div id="drawing"></div></div>
+        <div class="drawing-foot"><div class="legend"><span><i class="dot uninspected"></i>未核查</span><span><i class="dot normal"></i>正常</span><span><i class="dot fault"></i>故障</span></div>
+          <span class="drawing-note">管路和部件位置以现场为准</span>
+        </div>
+      </section>
+      <section class="surface list-card" aria-labelledby="listTitle">
+        <div class="card-head"><div class="title-line"><span class="section-mark"></span><h2 id="listTitle">点位清单</h2></div></div>
+        <div class="filters" role="group" aria-label="筛选点位"><button type="button" id="allFilter" aria-pressed="true">全部 <span>0</span></button><button type="button" id="faultFilter" aria-pressed="false">仅故障 <span>0</span></button></div>
+        <div id="pointList"></div>
+      </section>
+    </div>
+    <details id="legacyRecords" hidden>
+      <summary>旧图标注 <span id="legacyCount"></span></summary>
+      <p>保留原图的状态和备注。旧版电动调节阀的记录对应整阀，执行器与阀体从拆分后分别登记。</p>
+      <ul id="legacyList"></ul>
+    </details>
+    <p class="save-location" id="saveLocation"></p>
+    </div>
+    <section id="cabinetPanel" aria-label="配电与自控柜" hidden>
+      <form id="cabinetForm">
+        <label class="device-field">控制器类型<select id="cabinetController" disabled><option value="unknown">待核对</option><option value="ddc">DDC</option><option value="plc">PLC</option></select></label>
+        <label class="device-field">柜体布置<select id="cabinetLayout" disabled><option value="unknown">待核对</option><option value="separate">分柜 · 动力柜和自控柜</option><option value="combined">合柜 · 动力与控制一体</option></select></label>
+        <button id="saveCabinet" type="submit" class="secondary" disabled>保存柜体配置</button>
+        <span id="cabinetSaveStatus" role="status"></span>
+      </form>
+      <div id="cabinetConflict" class="notice" aria-label="核对柜体修改" hidden></div>
+      <div id="cabinetExamples" class="cabinet-examples" hidden><span>快速预览</span>
+        <button type="button" id="previewDdc">DDC 分柜</button>
+        <button type="button" id="previewPlc">PLC 合柜</button>
+      </div>
+      <div id="cabinetDrawing"></div>
+      <details class="cabinet-sources">
+        <summary>常见配置与图纸依据</summary>
+        <p>分柜时，自控柜采集传感器信号、发启停或调速指令，动力侧负责电机供电和保护，运行及故障状态可反馈至控制器。<a href="https://www.nantucket-ma.gov/DocumentCenter/View/39428/BMS-ATC-Replacement-Project-Manual-and-Specifications-20210524" target="_blank" rel="noopener">AHU 控制图 M2.0 ↗</a></p>
+        <p>成套机组也可将控制器、断路器、接触器和变频器装入同一柜。另有项目分别列出动力柜和 PLC 控制柜。现场可结合柜号、元件布置图和端子跨柜去向登记。<a href="https://exhibitorsearch.messefrankfurt.com/images/original/document_downloads/10000006202501/0012218583/1673370870403_575992560.pdf" target="_blank" rel="noopener">FORM 机组样本 ↗</a> · <a href="https://www.ipr.res.in/documents/Section_III_Scope_o_fwork_Technical_Specition_Other_Details_IPR_ST_TN_OMC_03_19_20.pdf" target="_blank" rel="noopener">IPR 设备清单第 7 项 ↗</a></p>
+      </details>
+    </section>
+  </main>
+  <dialog id="pointDialog" aria-labelledby="dialogTitle">
+    <form id="pointForm">
+      <div class="dialog-head"><div><small id="dialogDevice"></small><h2 id="dialogTitle">点位标注</h2></div><button type="button" id="closeDialog" aria-label="关闭">×</button></div>
+      <section id="electricalLinks" aria-labelledby="electricalTitle" hidden>
+        <div class="wiring-heading"><h3 id="electricalTitle">柜内接线</h3><span>教学示例</span></div>
+        <div id="valveCircuitLinks"></div>
+        <p id="valveCommon"></p>
+      </section>
+      <label class="form-field">点位名称<input name="name" maxlength="80" required autocomplete="off" placeholder="例如：进水压力表 2"></label>
+      <div class="form-pair"><label class="form-field"><span id="zoneLabel">安装位置</span><select name="zone"></select></label><label class="form-field">点位类型<select name="kind"></select></label></div>
+      <fieldset><legend>检查状态</legend><div class="state-choices">
+        <label><input type="radio" name="status" value="uninspected" required><span><i class="dot uninspected"></i>未核查</span></label>
+        <label><input type="radio" name="status" value="normal"><span><i class="dot normal"></i>正常</span></label>
+        <label><input type="radio" name="status" value="fault"><span><i class="dot fault"></i>故障</span></label>
+      </div></fieldset>
+      <label class="form-field">现场备注<textarea name="note" maxlength="1000" rows="3" placeholder="例如：表针卡滞，更换后复查"></textarea></label>
+      <p id="formError" role="alert"></p>
+      <div id="pointAirConflict" class="notice" aria-label="核对本次标注的风路" hidden></div>
+      <button type="button" id="useLatestPoint" class="secondary" hidden>采用冲突字段的最新值</button>
+      <div class="form-actions"><button type="button" class="secondary" id="cancelEdit">取消</button><button type="submit" class="primary" id="savePoint">保存标注</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

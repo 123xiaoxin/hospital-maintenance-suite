@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "source_key": "example:symmetre-intermediate",
+  "source_system": "ECM simulated SymmetrE intermediate export example (not hospital data)",
+  "records": [
+    {"external_id": "bna-demo", "kind": "gateway", "name": "离线示例 BNA-2CS", "manufacturer": "Honeywell", "model": "Q7055A1015 / BNA-2CS", "protocol": "excel5000_c_bus", "identification_status": "identified", "evidence": [{"kind": "simulation", "reference": "ECM offline fixture; no original SymmetrE file"}]},
+    {"external_id": "channel-1", "kind": "channel", "name": "离线示例 Channel 1", "protocol": "excel5000_c_bus", "identification_status": "identified"},
+    {"external_id": "xl50-demo", "kind": "controller", "name": "离线示例 XL50 控制器", "manufacturer": "Honeywell", "model": "XL50A-UPC", "protocol": "excel5000_c_bus", "identification_status": "identified", "metadata": {"program_id": "DEMO-ONLY"}},
+    {"external_id": "ahu-demo", "kind": "equipment", "name": "离线示例手术室空调", "identification_status": "identified", "metadata": {"location": "模拟手术室，不是医院真实工程"}},
+    {"external_id": "ahu-demo.temperature", "kind": "point", "name": "离线示例温度", "identification_status": "identified"},
+    {"external_id": "ahu-demo.fan", "kind": "point", "name": "离线示例风机状态", "identification_status": "identified"},
+    {"external_id": "unknown-fragment", "kind": "controller", "name": "待识别离线片段", "identification_status": "unknown", "evidence": [{"kind": "simulation", "raw": "unresolved controller identity; channel missing"}]}
+  ],
+  "relationships": [
+    {"source_external_id": "bna-demo", "target_external_id": "channel-1", "relation_type": "contains", "confirmation_status": "unconfirmed"},
+    {"source_external_id": "channel-1", "target_external_id": "xl50-demo", "relation_type": "contains", "confirmation_status": "unconfirmed"},
+    {"source_external_id": "xl50-demo", "target_external_id": "ahu-demo", "relation_type": "controls", "confirmation_status": "unconfirmed"},
+    {"source_external_id": "ahu-demo", "target_external_id": "ahu-demo.temperature", "relation_type": "has_point", "confirmation_status": "unconfirmed"},
+    {"source_external_id": "ahu-demo", "target_external_id": "ahu-demo.fan", "relation_type": "has_point", "confirmation_status": "unconfirmed"},
+    {"source_external_id": "unknown-fragment", "target_external_id": "ahu-demo", "relation_type": "controls", "confirmation_status": "unknown"}
+  ],
+  "points": [
+    {"external_id": "ahu-demo.temperature", "equipment_external_id": "ahu-demo", "controller_external_id": "xl50-demo", "name": "离线示例温度", "user_address": "DEMO.OR01.TEMP", "object_type": "analog", "quantity": "temperature", "unit": "degC"},
+    {"external_id": "ahu-demo.fan", "equipment_external_id": "ahu-demo", "controller_external_id": "xl50-demo", "name": "离线示例风机状态", "user_address": "DEMO.OR01.FAN", "object_type": "binary", "quantity": "state", "unit": "state"}
+  ],
+  "samples": [
+    {"point_external_id": "ahu-demo.temperature", "timestamp": "2026-10-08T08:00:00+08:00", "value": 21.5, "raw_value": 215, "unit": "degC", "quality": "good", "record_id": "demo-temp-1"},
+    {"point_external_id": "ahu-demo.temperature", "timestamp": "2026-10-08T08:05:00+08:00", "value": 21.8, "raw_value": 218, "unit": "degC", "quality": "good", "record_id": "demo-temp-2"},
+    {"point_external_id": "ahu-demo.fan", "timestamp": "2026-10-08T08:05:00+08:00", "value": 1, "unit": "state", "quality": "good", "record_id": "demo-fan-1"}
+  ]
+}

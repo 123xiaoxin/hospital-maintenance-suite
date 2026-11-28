@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+data/
+.test-temp/
+.deps/
+.test-deps/
+.venv/
+node_modules/
+artifacts/
+*.log
+# H2 hospital-derived mappings, inventory, screenshots and raw evidence stay local.
+docs/honeywell-h2/DEVICE-MAPPING.csv
+docs/honeywell-h2/POINT-MAPPING.csv
+docs/honeywell-h2/evidence/

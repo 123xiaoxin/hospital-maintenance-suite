@@ -1,0 +1,20 @@
+{
+  "profile_id": "ecm.simulated-ahu.modbus",
+  "schema_version": "1.0",
+  "version": 1,
+  "vendor": "ECM laboratory simulator",
+  "model": "Simulated AHU",
+  "firmware_range": "simulator 0.1.0 only",
+  "driver_id": "modbus_tcp",
+  "verification_status": "tested",
+  "verified_at": "2026-10-08T00:00:00Z",
+  "evidence": [{"kind": "simulation", "reference": "tests/test_drivers.py; docs/DRIVERS.md — loopback TCP and byte-level RTU simulation only"}],
+  "points": [
+    {"id": "supply_air_temp", "name": "送风温度（模拟）", "quantity": "temperature", "unit": "degC", "mapping_version": 1,
+     "mapping": {"function_code": 3, "address": 0, "address_base": 0, "data_type": "int16", "scale": 0.1, "offset": 0}},
+    {"id": "return_air_temp", "name": "回风温度（模拟）", "quantity": "temperature", "unit": "degC", "mapping_version": 1,
+     "mapping": {"function_code": 4, "address": 1, "address_base": 0, "data_type": "uint16", "scale": 0.1}},
+    {"id": "fan_running", "name": "风机运行（模拟）", "quantity": "state", "unit": "state", "mapping_version": 1,
+     "mapping": {"function_code": 1, "address": 0, "address_base": 0, "data_type": "bool"}}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "shared": [
+    {"id": "intake", "name": "进风口", "zone": "air-in", "kind": "component"},
+    {"id": "filter", "name": "过滤器", "zone": "body", "kind": "component"},
+    {"id": "fan", "name": "送风机", "zone": "body", "kind": "component"},
+    {"id": "outlet", "name": "出风口", "zone": "air-out", "kind": "component"}
+  ],
+  "dampers": {
+    "outdoor": {"id": "outdoor-damper", "name": "新风阀", "zone": "air-in", "kind": "component"},
+    "return": {"id": "return-damper", "name": "回风阀", "zone": "air-in", "kind": "component"}
+  },
+  "water": [
+    {"id": "water-coil", "name": "表冷器", "zone": "body", "kind": "component"},
+    {"id": "supply-pressure", "name": "供水压力表", "zone": "water-supply", "kind": "pressure"},
+    {"id": "supply-temperature", "name": "供水温度表", "zone": "water-supply", "kind": "temperature"},
+    {"id": "return-pressure", "name": "回水压力表", "zone": "water-return", "kind": "pressure"},
+    {"id": "return-temperature", "name": "回水温度表", "zone": "water-return", "kind": "temperature"},
+    {"id": "water-valve-body", "name": "调节阀阀体", "zone": "water-return", "kind": "component"},
+    {"id": "water-valve-actuator", "name": "电动执行器", "zone": "water-return", "kind": "component"}
+  ],
+  "dx": [
+    {"id": "dx-coil", "name": "直膨盘管", "zone": "body", "kind": "component"},
+    {"id": "liquid-line", "name": "制冷剂液管", "zone": "liquid-line", "kind": "component"},
+    {"id": "gas-line", "name": "制冷剂气管", "zone": "gas-line", "kind": "component"}
+  ],
+  "legacy": [
+    {"id": "condenser", "name": "冷凝器", "zone": "body", "kind": "component"},
+    {"id": "in-pressure", "name": "进水压力表", "zone": "water-in", "kind": "pressure"},
+    {"id": "in-temperature", "name": "进水温度表", "zone": "water-in", "kind": "temperature"},
+    {"id": "out-pressure", "name": "出水压力表", "zone": "water-out", "kind": "pressure"},
+    {"id": "out-temperature", "name": "出水温度表", "zone": "water-out", "kind": "temperature"}
+  ]
+}

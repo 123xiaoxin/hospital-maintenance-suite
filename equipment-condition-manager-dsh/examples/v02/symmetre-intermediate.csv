@@ -1,0 +1,8 @@
+record_type,external_id,kind,name,equipment_id,controller_id,user_address,unit,point_key,timestamp,value,record_id,source_external_id,target_external_id,relation_type,confirmation_status,identification_status
+node,xl50-csv,controller,离线示例 XL50 控制器,,,,,,,,,,,,,identified
+node,ahu-csv,equipment,离线示例空调机组,,,,,,,,,,,,,identified
+point,ahu-csv.temperature,,离线示例温度,ahu-csv,xl50-csv,DEMO.CSV.TEMP,degC,,,,,,,,,identified
+relationship,,,,,,,,,,,,xl50-csv,ahu-csv,controls,unconfirmed,
+relationship,,,,,,,,,,,,ahu-csv,ahu-csv.temperature,has_point,unconfirmed,
+sample,,,,,,,degC,ahu-csv.temperature,2026-10-08T08:00:00+08:00,21.5,demo-csv-1,,,,,
+sample,,,,,,,degC,ahu-csv.temperature,2026-10-08T08:05:00+08:00,21.8,demo-csv-2,,,,,

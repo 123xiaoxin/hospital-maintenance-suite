@@ -1,0 +1,14 @@
+{
+  "groups": [
+    "示例维保工作群"
+  ],
+  "mention_names": [
+    "示例维修组  技术员甲101（净化）",
+    "示例维修组-_-技术员乙"
+  ],
+  "icon_rect": null,
+  "poll_seconds": 0.2,
+  "change_threshold": 12,
+  "cooldown_seconds": 20,
+  "idle_seconds": 2
+}

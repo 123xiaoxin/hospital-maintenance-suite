@@ -1,0 +1,7 @@
+Tag Name,Address,Data Type,Respect Data Type,Client Access,Scan Rate,Scaling,Raw Low,Raw High,Scaled Low,Scaled High,Scaled Data Type,Clamp Low,Clamp High,Eng. Units,Description,Negate Value,Channel,Device,Tag Group,Full Item ID
+LabUnitA.M1_1,M1.1,Boolean,1,Read Only,1000,None,,,,,Boolean,0,0,,SIMULATED boolean without verified physical meaning,0,SimChannel1,SimPLC1,,SimChannel1.SimPLC1.LabUnitA.M1_1
+LabUnitA.LabFloat100,VD100,Float,1,Read/Write,1000,None,,,,,Float,0,0,,SIMULATED Float does not mean temperature,0,SimChannel1,SimPLC1,,SimChannel1.SimPLC1.LabUnitA.LabFloat100
+LabUnitA.VW200,VW200,Word,1,Read Only,1000,None,,,,,Word,0,0,,SIMULATED integer without verified physical meaning,0,SimChannel1,SimPLC1,,SimChannel1.SimPLC1.LabUnitA.VW200
+LabUnitB.M1_1,M1.1,Boolean,1,Read Only,1000,None,,,,,Boolean,0,0,,纯模拟状态值不表示实际风机反馈,0,SimChannel2,SimPLC2,,SimChannel2.SimPLC2.LabUnitB.M1_1
+LabUnitB.LabFloat100,VD100,Float,1,Read Only,1000,None,,,,,Float,0,0,,纯模拟Float未绑定温度语义,0,SimChannel2,SimPLC2,,SimChannel2.SimPLC2.LabUnitB.LabFloat100
+LabUnitB.VW200,VW200,Word,1,Read Only,1000,None,,,,,Word,0,0,,纯模拟整数无已核实物理语义,0,SimChannel2,SimPLC2,,SimChannel2.SimPLC2.LabUnitB.VW200

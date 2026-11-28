@@ -1,0 +1,16 @@
+{
+  "template_version": 1,
+  "template_id": "honeywell.xl50.archive",
+  "kind": "controller",
+  "manufacturer": "Honeywell",
+  "series": "Excel 50",
+  "model": "XL50A-UPC",
+  "protocol": "excel5000_c_bus",
+  "program_id": null,
+  "station_address": null,
+  "identification_status": "unknown",
+  "source_system": "SymmetrE (if an authorized export confirms provenance)",
+  "live_driver_available": false,
+  "reason": "仅设备档案模板；本轮未取得已验证的 C-Bus 授权接口或实际点表。用户地址由真实工程导出填写，不猜测。",
+  "point_template": {"external_id": "replace-with-confirmed-point-id", "user_address": "", "unit": "unknown", "mapping_version": 1, "verification_status": "unverified"}
+}

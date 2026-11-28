@@ -1,0 +1,7 @@
+Variable Name,Group,Connection,OPC Item ID,Data Type,Source,Remarks,Screen,Binding Evidence,Channel,Controller
+LabFloat100_B1,LabUnitA,sim-kep,SimChannel1.SimPLC1.LabUnitA.LabFloat100,Float32,SIMULATED,Float物理含义待人工核对,模拟LabUnitA画面,仅样例配置不代表现场已验证,SimChannel1,SimPLC1
+M1_1_B1,LabUnitA,sim-kep,SimChannel1.SimPLC1.LabUnitA.M1_1,Boolean,SIMULATED,0/false为有效模拟状态,模拟LabUnitA画面,仅样例配置不代表现场已验证,SimChannel1,SimPLC1
+VW200_B1,LabUnitA,sim-kep,SimChannel1.SimPLC1.LabUnitA.VW200,Unsigned16,SIMULATED,整数单位未知,模拟LabUnitA画面,仅样例配置不代表现场已验证,SimChannel1,SimPLC1
+LabFloat100_B2,LabUnitB,sim-kep,SimChannel2.SimPLC2.LabUnitB.LabFloat100,Float32,SIMULATED,Float物理含义待人工核对,模拟LabUnitB画面,仅样例配置不代表现场已验证,SimChannel2,SimPLC2
+M1_1_B2,LabUnitB,sim-kep,SimChannel2.SimPLC2.LabUnitB.M1_1,Boolean,SIMULATED,0/false为有效模拟状态,模拟LabUnitB画面,仅样例配置不代表现场已验证,SimChannel2,SimPLC2
+VW200_B2,LabUnitB,sim-kep,SimChannel2.SimPLC2.LabUnitB.VW200,Unsigned16,SIMULATED,整数单位未知,模拟LabUnitB画面,仅样例配置不代表现场已验证,SimChannel2,SimPLC2

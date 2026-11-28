@@ -1,0 +1,2 @@
+pyserial==3.5
+bacpypes3==0.0.107

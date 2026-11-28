@@ -1,0 +1,14 @@
+{
+  "template_version": 1,
+  "template_id": "honeywell.bna2cs.archive",
+  "kind": "gateway",
+  "manufacturer": "Honeywell",
+  "product_name": "BNA-2CS",
+  "model": "Q7055A1015",
+  "protocol": "excel5000_c_bus",
+  "address": null,
+  "channels": [{"channel_id": "channel-1", "name": "Channel 1"}, {"channel_id": "channel-2", "name": "Channel 2"}],
+  "identification_status": "unknown",
+  "live_driver_available": false,
+  "reason": "用户已知设备档案模板。通道和控制器归属需工程资料及人工核对，不能直接使用 Modbus TCP 或 BACnet/IP 驱动。"
+}
